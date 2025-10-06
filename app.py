@@ -2,7 +2,7 @@ import streamlit as st
 from models import get_sentiment_pipeline, get_generation_pipeline
 from utils import normalize_sentiment, STEER_PREFIX, set_seed
 
-st.set_page_config(page_title="Sentiment-Aligned Text Generator", page_icon="📝", layout="centered")
+st.set_page_config(page_title="Sentiment-Aligned Text Generator", page_icon=" ", layout="centered")
 
 @st.cache_resource(show_spinner=False)
 def load_pipes():
@@ -10,11 +10,11 @@ def load_pipes():
     g = get_generation_pipeline()
     return s, g
 
-st.title("📝 Sentiment-Aligned AI Text Generator")
+st.title("Sentiment-Aligned AI Text Generator")
 st.caption("Detects your prompt’s sentiment and generates a matching paragraph/essay.")
 
 with st.sidebar:
-    st.subheader("⚙️ Generation Controls")
+    st.subheader("Generation Controls")
     max_len = st.slider("Max tokens", min_value=60, max_value=400, value=180, step=10)
     temp = st.slider("Temperature", min_value=0.2, max_value=1.5, value=0.9, step=0.05)
     top_p = st.slider("Top-p (nucleus)", min_value=0.1, max_value=1.0, value=0.92, step=0.02)
